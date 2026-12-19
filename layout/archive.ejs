@@ -24,7 +24,7 @@
                         <a href="<%- url_for(post.path) %>">
                             <div class="post-title gt-c-content-color-first">
                                 <small><b><%= date(post.date) %></b></small>
-                                <div class="archives-post-title"><%= post.title || '(无标题)' %></div>
+                                <div class="archives-post-title"><%= post.title || '(無題)' %></div>
                             </div>
                         </a>
                     </div>
@@ -36,9 +36,9 @@
 
 <div class="pagination-container">
     <% if (page.prev) { %>
-        <a href="<%- url_for(page.prev_link) %>" class="prev-page gt-a-link">上一页</a>
+        <a href="<%- url_for(page.prev_link) %>" class="prev-page gt-a-link">前のページ</a>
     <% } %>
     <% if (page.next) { %>
-        <a href="<%- url_for(page.next_link) %>" class="prev-page gt-a-link">下一页</a>
+        <a href="<%- url_for(page.next_link) %>" class="prev-page gt-a-link">次のページ</a>
     <% } %>
 </div>

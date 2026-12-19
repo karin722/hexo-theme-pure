@@ -11,7 +11,7 @@ var config = (hexo.config.symbols_count_time = Object.assign(
         exclude_codeblock: false,
         awl: 4,
         wpm: 275,
-        suffix: 'mins.',
+        suffix: '分',
     },
     hexo.config.symbols_count_time
 ));
@@ -43,17 +43,12 @@ const getFormatTime = (minutes, suffix) => {
         : fHours + ':' + ('00' + fMinutes).slice(-2); // = 61 => 1:01
 };
 
-const symbolsCount = (post) => {
-    var symbolsResult = getSymbols(post);
-    if (symbolsResult > 9999) {
-        symbolsResult = Math.round(symbolsResult / 1000) + ' 千字'; // > 9999 => 11k
-    } else if (symbolsResult > 999) {
-        symbolsResult = Math.round(symbolsResult / 100) / 10 + ' 千字'; // > 999 => 1.1k
-    } else {
-        symbolsResult = symbolsResult.toString() + ' 字'; // < 999 => 111
-    }
-    return symbolsResult;
+const formatSymbols = (n) => {
+    if (n >= 10000) return Math.round(n / 1000) / 10 + '万文字'; // 12345 => 1.2万文字
+    return n.toLocaleString('en-US') + '文字'; // 6300 => 6,300文字
 };
+
+const symbolsCount = (post) => formatSymbols(getSymbols(post));
 
 const symbolsTime = (post, awl = config.awl, wpm = config.wpm, suffix = config.suffix) => {
     var minutes = Math.round(getSymbols(post) / (awl * wpm));
@@ -68,12 +63,7 @@ const getSymbolsTotal = (site) => {
     return symbolsResultCount;
 };
 
-const symbolsCountTotal = (site) => {
-    var symbolsResultTotal = getSymbolsTotal(site);
-    return symbolsResultTotal < 10000
-        ? Math.round(symbolsResultTotal / 1000) + ' 千字'
-        : Math.round(symbolsResultTotal / 1000) / 10 + ' 万字';
-};
+const symbolsCountTotal = (site) => formatSymbols(getSymbolsTotal(site));
 
 const symbolsTimeTotal = (site, awl = config.awl, wpm = config.wpm, suffix = config.suffix) => {
     var minutes = Math.round(getSymbolsTotal(site) / (awl * wpm));
